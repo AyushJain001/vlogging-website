@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vlogging Gear Guide – VlogStart</title>
+  <meta name="description" content="What vlogging gear to buy at every budget, from ₹0 to a full upgrade kit." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="gear">
+  <main>
+    <div class="container page-hero">
+      <span class="eyebrow">Gear guide</span>
+      <h1>Gear for every budget</h1>
+      <p>Start with what you have. Upgrade in this order: <b>audio → light → stability → camera</b>.</p>
+    </div>
+
+    <section style="padding-top:24px">
+      <div class="container">
+        <div class="chips" id="budgetChips" style="margin-bottom:24px">
+          <button class="chip active" data-b="zero">₹0 — Start today</button>
+          <button class="chip" data-b="starter">Starter (₹2k–5k)</button>
+          <button class="chip" data-b="upgrade">Upgrade (₹15k+)</button>
+        </div>
+        <div class="grid grid-4" id="gearGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Compare</span><h2>Phone vs dedicated camera</h2></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Feature</th><th>Smartphone</th><th>Vlog / action camera</th><th>Mirrorless camera</th></tr></thead>
+            <tbody>
+              <tr><td>Cost</td><td>Already own it</td><td>Medium</td><td>High</td></tr>
+              <tr><td>Ease of use</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐</td></tr>
+              <tr><td>Low-light quality</td><td>Good</td><td>Fair</td><td>Excellent</td></tr>
+              <tr><td>Background blur</td><td>Software only</td><td>Limited</td><td>Natural, beautiful</td></tr>
+              <tr><td>Best for</td><td>Beginners, daily vlogs</td><td>Travel, sports, walking</td><td>Cinematic, sit-down vlogs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:16px">Our advice: don't buy a camera until you've uploaded at least 10 videos with your phone. You'll know exactly what you need by then.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container center">
+        <h2>Got your gear? Learn to use it.</h2>
+        <p style="color:var(--muted);margin:10px 0 24px">Read our filming and audio guides to get the most out of any setup.</p>
+        <a class="btn btn-primary" href="article.html?id=smartphone-filming">Filming guide</a>
+        <a class="btn btn-outline" href="article.html?id=audio-basics">Audio guide</a>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const gear = {
+      zero: [["📱", "Your smartphone", "Use the rear camera, 1080p or 4K."], ["🪟", "Window light", "Face a window for soft, free light."], ["🎧", "Wired earphones mic", "Better than your phone's built-in mic."], ["📚", "Books as a tripod", "Stack and prop your phone up."]],
+      starter: [["🎤", "Wireless lavalier mic", "The single biggest upgrade for vloggers."], ["🤳", "Tripod / selfie stick", "Steady talking shots and walking vlogs."], ["💡", "Small LED / ring light", "Even light at night or indoors."], ["💾", "Extra storage", "Memory card or cloud backup for footage."]],
+      upgrade: [["📷", "Vlog camera", "Flip screen, good autofocus, mic input."], ["🎙️", "Shotgun mic", "Mounted on camera for clean directional audio."], ["🔆", "Softbox light", "Soft, professional key light for sit-downs."], ["🎒", "Gimbal", "Ultra-smooth walking and travel shots."]],
+    };
+    const grid = document.getElementById("gearGrid");
+    function show(b) {
+      grid.innerHTML = gear[b].map(([i, t, d]) => `<div class="card reveal"><div class="icon">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
+      document.querySelectorAll("#budgetChips .chip").forEach(c => c.classList.toggle("active", c.dataset.b === b));
+      VS.reveal();
+    }
+    document.getElementById("budgetChips").addEventListener("click", e => e.target.dataset.b && show(e.target.dataset.b));
+    show("zero");
+  </script>
+</body>
+</html>

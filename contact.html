@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – VlogStart</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="contact">
+  <main>
+    <div class="container page-hero">
+      <span class="eyebrow">Contact</span>
+      <h1>Get in touch</h1>
+      <p>Questions, feedback, article requests or collaboration ideas — send us a message.</p>
+    </div>
+    <section style="padding-top:24px">
+      <div class="container grid grid-2" style="align-items:start">
+        <div class="card">
+          <form class="form" id="contactForm" novalidate>
+            <div class="form-row">
+              <label>Name<input name="name" autocomplete="name" /><span class="error" data-for="name"></span></label>
+              <label>Email<input name="email" type="email" autocomplete="email" /><span class="error" data-for="email"></span></label>
+            </div>
+            <label>Topic<select name="topic"><option>General question</option><option>Article request</option><option>Feedback</option><option>Collaboration</option></select></label>
+            <label>Message<textarea name="message" rows="6" maxlength="1000"></textarea><span class="error" data-for="message"></span></label>
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="success" id="sent">✅ Thanks! Your message has been received. We'll reply within 2 working days.</p>
+          </form>
+        </div>
+        <div class="grid">
+          <div class="card"><div class="icon">💬</div><h3>Community</h3><p>Join other new creators, share your first vlog and get feedback.</p></div>
+          <div class="card"><div class="icon">📚</div><h3>Looking for help?</h3><p>Most questions are answered in our <a href="about.html#faq">FAQ</a> and <a href="articles.html">articles</a>.</p></div>
+          <div class="card"><div class="icon">▶️</div><h3>Official resources</h3><p>For account issues, visit <a href="https://support.google.com/youtube" target="_blank" rel="noopener">YouTube Help ↗</a>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const f = document.getElementById("contactForm");
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      const errs = {
+        name: d.name.trim().length < 2 ? "Please enter your name." : "",
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? "" : "Please enter a valid email.",
+        message: d.message.trim().length < 10 ? "Message should be at least 10 characters." : "",
+      };
+      f.querySelectorAll(".error").forEach(el => el.textContent = errs[el.dataset.for] || "");
+      if (Object.values(errs).some(Boolean)) return;
+      // TODO: connect to a backend or form service (e.g. Formspree) to actually deliver messages.
+      const msgs = VS.store.get("vs-messages", []);
+      msgs.push({ ...d, at: new Date().toISOString() });
+      VS.store.set("vs-messages", msgs);
+      f.reset();
+      document.getElementById("sent").style.display = "block";
+      VS.toast("Message sent!");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles – VlogStart</title>
+  <meta name="description" content="Beginner guides to planning, filming, editing and growing a YouTube vlog channel." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="articles">
+  <main>
+    <div class="container page-hero">
+      <span class="eyebrow">Learn</span>
+      <h1>Articles & guides</h1>
+      <p>Everything a new vlogger needs to know, written in plain language.</p>
+    </div>
+    <section style="padding-top:20px">
+      <div class="container">
+        <div class="toolbar">
+          <input class="search" id="search" type="search" placeholder="🔍 Search articles…" aria-label="Search articles" />
+          <select id="sort" style="width:auto"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="short">Quickest read</option></select>
+        </div>
+        <div class="chips" id="chips" style="margin-bottom:28px"></div>
+        <div class="grid grid-3" id="list"></div>
+        <p class="empty" id="empty">No articles match your search. Try another keyword.</p>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/articles.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    let cat = params.get("cat") || "All";
+    const cats = ["All", ...new Set(ARTICLES.map(a => a.category))];
+    const chips = document.getElementById("chips");
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+    search.value = params.get("q") || "";
+
+    function render() {
+      chips.innerHTML = cats.map(c => `<button class="chip ${c === cat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      const q = search.value.trim().toLowerCase();
+      let list = ARTICLES.filter(a =>
+        (cat === "All" || a.category === cat) &&
+        (a.title + a.excerpt + a.category).toLowerCase().includes(q));
+      if (sort.value === "new") list.sort((a, b) => b.date.localeCompare(a.date));
+      if (sort.value === "old") list.sort((a, b) => a.date.localeCompare(b.date));
+      if (sort.value === "short") list.sort((a, b) => a.readTime - b.readTime);
+      document.getElementById("list").innerHTML = list.map(articleCard).join("");
+      document.getElementById("empty").style.display = list.length ? "none" : "block";
+      VS.reveal();
+    }
+    chips.addEventListener("click", e => { if (e.target.dataset.cat) { cat = e.target.dataset.cat; render(); } });
+    search.addEventListener("input", render);
+    sort.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

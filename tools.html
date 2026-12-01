@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Creator Tools – VlogStart</title>
+  <meta name="description" content="Free vlog planner, title generator, title checker, upload checklist, schedule planner and idea generator." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="tools">
+  <main>
+    <div class="container page-hero">
+      <span class="eyebrow">Free tools</span>
+      <h1>Creator toolkit</h1>
+      <p>Simple tools that save time on every video. Your work is saved in this browser automatically.</p>
+    </div>
+    <section style="padding-top:24px">
+      <div class="container">
+        <div class="tool-tabs chips" id="tabs">
+          <button class="chip" data-tool="planner">📝 Vlog planner</button>
+          <button class="chip" data-tool="titles">💡 Title generator</button>
+          <button class="chip" data-tool="title-check">✅ Title checker</button>
+          <button class="chip" data-tool="ideas">🎲 Idea generator</button>
+          <button class="chip" data-tool="schedule">📅 Upload schedule</button>
+          <button class="chip" data-tool="checklist">📋 Upload checklist</button>
+        </div>
+
+        <!-- Planner -->
+        <div class="tool-panel card" id="planner">
+          <h2>Vlog planner</h2><p style="color:var(--muted);margin-bottom:18px">Fill it in, then copy or download it before you film.</p>
+          <form class="form" id="planForm">
+            <div class="form-row">
+              <label>Video topic<input name="topic" placeholder="A day in my college life" /></label>
+              <label>Filming date<input name="date" type="date" /></label>
+            </div>
+            <label>Hook (first 10 seconds)<input name="hook" placeholder="I tried waking up at 5 AM for a week…" /></label>
+            <label>Key moments (one per line)<textarea name="moments" rows="4" placeholder="Morning routine&#10;Class&#10;Lunch with friends"></textarea></label>
+            <label>Shot list / B-roll<textarea name="shots" rows="3" placeholder="Campus wide shot, coffee close-up, walking shots"></textarea></label>
+            <label>Ending & call to action<input name="cta" placeholder="Ask: what should I try next week?" /></label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="copyPlan">Copy plan</button>
+              <button type="button" class="btn btn-outline" id="downloadPlan">Download .txt</button>
+              <button type="button" class="btn btn-outline" id="clearPlan">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Title generator -->
+        <div class="tool-panel card" id="titles">
+          <h2>Title generator</h2><p style="color:var(--muted);margin-bottom:18px">Enter your topic to get proven title formats.</p>
+          <form class="form" id="titleForm" style="grid-template-columns:1fr auto;align-items:end">
+            <label>Topic<input id="titleTopic" placeholder="Goa trip" required /></label>
+            <button class="btn btn-primary">Generate</button>
+          </form>
+          <div class="result-box"><ul class="result-list" id="titleList"><li style="color:var(--muted)">Your title ideas will appear here.</li></ul></div>
+        </div>
+
+        <!-- Title checker -->
+        <div class="tool-panel card" id="title-check">
+          <h2>Title checker</h2><p style="color:var(--muted);margin-bottom:18px">Get an instant score and tips for your video title.</p>
+          <label>Your title<input id="checkInput" maxlength="100" placeholder="I Lived on ₹100 a Day for a Week" /></label>
+          <div class="counter" id="checkCount">0 / 100</div>
+          <div class="result-box"><h3>Score: <span id="checkScore">0</span>/100</h3><div class="progress"><div id="checkBar"></div></div><ul class="result-list" id="checkTips"></ul></div>
+        </div>
+
+        <!-- Idea generator -->
+        <div class="tool-panel card" id="ideas">
+          <h2>Video idea generator</h2><p style="color:var(--muted);margin-bottom:18px">Pick your niche and get fresh vlog ideas.</p>
+          <div class="form" style="grid-template-columns:1fr auto;align-items:end">
+            <label>Niche<select id="nicheSel"><option>Student life</option><option>Travel</option><option>Food</option><option>Fitness</option><option>Tech</option><option>Daily life</option></select></label>
+            <button class="btn btn-primary" id="ideaBtn">Give me ideas</button>
+          </div>
+          <div class="result-box"><ul class="result-list" id="ideaList"></ul></div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="tool-panel card" id="schedule">
+          <h2>Upload schedule planner</h2><p style="color:var(--muted);margin-bottom:18px">How many hours a week can you spend? We'll suggest a realistic plan.</p>
+          <div class="form-row">
+            <label>Hours per week: <span id="hoursVal">6</span><input type="range" id="hours" min="2" max="30" value="6" /></label>
+            <label>Content type<select id="ctype"><option value="8">Long vlogs (~8 hrs each)</option><option value="5">Short vlogs (~5 hrs each)</option><option value="1.5">Shorts only (~1.5 hrs each)</option></select></label>
+          </div>
+          <div class="result-box"><p id="schedText" style="margin-bottom:14px"></p><div class="cal" id="cal"></div></div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="tool-panel card" id="checklist">
+          <h2>Before-you-upload checklist</h2>
+          <p style="color:var(--muted)"><b id="checkDone">0</b> of <b id="checkTotal">0</b> done</p>
+          <div class="progress"><div id="listBar"></div></div>
+          <ul class="checks" id="checks"></ul>
+          <button class="btn btn-outline btn-sm mt" id="resetChecks">Reset checklist</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/tools.js"></script>
+</body>
+</html>
